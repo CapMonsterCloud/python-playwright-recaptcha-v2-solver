@@ -64,7 +64,7 @@ pytest -q
 | `GetTaskError: [ERROR_KEY_DOES_NOT_EXIST]` | Wrong or empty `CAPMONSTER_API_KEY`. Copy the key again without spaces. |
 | `[ERROR_ZERO_BALANCE]` | Top up the account balance. |
 | `TimeoutError` waiting for `iframe[src*='recaptcha']` | The widget loads after a click or scroll, or the page uses reCAPTCHA v3/Enterprise. Trigger the widget first or use the matching request type. |
-| Form says the captcha is invalid | The token is older than ~120 seconds or was used twice. Inject it right after it is returned and submit once. |
+| Form says the captcha is invalid | The token is short-lived and may have expired, or it was used twice. Inject it right after it is returned and submit once. |
 | `callback fired: False` and the button stays disabled | The callback is registered through `grecaptcha.render({callback})`. Call that function name yourself after injection. |
 
 ## Get an API key
